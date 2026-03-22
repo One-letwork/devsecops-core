@@ -1,0 +1,26 @@
+# Development Dockerfile - with hot-reload and debugging
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Install dev dependencies
+RUN apk add --no-cache python3 make g++ curl
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies (including dev)
+RUN npm ci
+
+# Copy application code
+COPY . .
+
+# Expose ports
+EXPOSE 3000 9229
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:3000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
+
+# Start with ts-node for TypeScript
+CMD ["npm", "run", "dev"]

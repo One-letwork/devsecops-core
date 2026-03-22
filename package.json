@@ -1,0 +1,42 @@
+# package.json - Dependencies and scripts for DevSecOps-Core
+
+{
+  "name": "devsecops-core",
+  "version": "1.0.0",
+  "description": "Enterprise-grade CI/CD, Docker, and security infrastructure templates",
+  "type": "module",
+  "keywords": [
+    "devsecops",
+    "cicd",
+    "docker",
+    "kubernetes",
+    "infrastructure",
+    "automation",
+    "security",
+    "deployment"
+  ],
+  "author": "DevSecOps Team",
+  "license": "MIT",
+  "files": [
+    ".github/workflows/",
+    "docker/",
+    "kubernetes/",
+    "terraform/",
+    "scripts/",
+    "docs/",
+    "examples/",
+    ".env.example",
+    "README.md"
+  ],
+  "scripts": {
+    "docs": "echo 'DevSecOps-Core - Read docs/ folder for guides'"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
